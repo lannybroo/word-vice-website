@@ -246,15 +246,22 @@ p { margin: 0 0 10px; }
    Duo standing beside the words. */
 .duo-card { display: flex; align-items: center; gap: 20px; }
 .duo-card > div { flex: 1; }
+/* The phones are rigid: fixed height and auto width give them a size they
+   cannot shrink below. So hold them at that size and let the words, which can
+   reflow, give up the space instead. Without this they spill out of the card. */
+.duo-card > .duo-pair { flex: none; }
 /* Both phones are finished images, edge and fold drawn in the file, shown at
    one height so they stand level. */
 .duo-card { --tall: 178px; }
 .duo-pair img { height: var(--tall); width: auto; }
-@media (min-width: 560px) { .duo-card { grid-column: span 2; } }
+@media (min-width: 500px) { .duo-card { grid-column: span 2; } }
+/* Three narrow columns leave the two-wide card tight, so stand the phones a
+   little shorter there and the words keep a readable column. */
+@media (min-width: 750px) and (max-width: 929px) { .duo-card { --tall: 150px; } }
 .duo-pair { display: flex; align-items: center; gap: 16px; }
 /* On a phone the words go on top and the two phones stand beneath. */
 @media (max-width: 559px) {
-  .duo-card { --tall: 156px; flex-direction: column; align-items: stretch; gap: 14px; }
+  .duo-card { --tall: min(156px, 40vw); flex-direction: column; align-items: stretch; gap: 14px; }
   .duo-pair { justify-content: center; }
 }
 
