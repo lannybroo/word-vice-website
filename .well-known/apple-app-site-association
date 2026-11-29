@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["U5B2856F45.com.alanb.WordVice"],
+        "components": [
+          { "/": "/daily/*" }
+        ]
+      }
+    ]
+  }
+}
